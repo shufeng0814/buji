@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>补剂研究所 · 买前照一照</title>
+<style>
+:root{
+  --bg:#FAF9F6;--card:#FFFFFF;--ink:#1C1E21;--muted:#68707A;--line:#EAECEF;
+  --green:#16A34A;--green-bg:#ECFDF5;--amber:#D97706;--amber-bg:#FFFBEB;
+  --red:#DC2626;--red-bg:#FEF2F2;--brand:#111827;--accent:#2563EB;
+  --radius:18px;--shadow:0 6px 24px rgba(17,24,39,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.5;}
+body.modal-open{overflow:hidden;}
+button,input{font-family:inherit;outline:none;}
+.wrap{max-width:680px;margin:0 auto;padding:18px 16px 88px;}
+
+/* Header */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;letter-spacing:-.2px;}
+.logo-badge{width:30px;height:30px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:16px;}
+.wallet-btn{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.04);transition:.15s;}
+.wallet-btn:active{transform:scale(.96);}
+.wallet-btn .amt{color:var(--green);}
+
+/* Hero */
+.hero{text-align:center;margin:10px 0 22px;}
+.hero h1{margin:0 0 8px;font-size:28px;font-weight:900;letter-spacing:-.5px;}
+.hero p{margin:0;font-size:14px;color:var(--muted);}
+
+/* Search */
+.search-box{position:relative;margin-bottom:10px;}
+.search-box input{width:100%;height:50px;border-radius:16px;border:1.5px solid var(--line);background:#fff;padding:0 44px 0 42px;font-size:15px;box-shadow:var(--shadow);transition:.15s;}
+.search-box input:focus{border-color:var(--brand);}
+.search-ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none;opacity:.6;}
+.clear-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:none;background:#F3F4F6;color:var(--muted);width:26px;height:26px;border-radius:50%;font-size:13px;cursor:pointer;display:none;}
+.clear-btn.show{display:grid;place-items:center;}
+.hot-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:24px;font-size:12px;color:var(--muted);}
+.hot-chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px;color:var(--ink);cursor:pointer;transition:.15s;}
+.hot-chip:active{transform:scale(.95);}
+
+/* Goals 3x3 */
+.sec-title{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;}
+.goal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
+.goal-btn{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:13px 8px;text-align:center;cursor:pointer;transition:.15s;box-shadow:0 2px 8px rgba(0,0,0,.02);}
+.goal-btn:active{transform:scale(.96);}
+.goal-btn.active{border-color:var(--brand);background:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(17,24,39,.16);}
+.goal-ico{font-size:22px;display:block;margin-bottom:4px;pointer-events:none;}
+.goal-lbl{font-size:13px;font-weight:700;pointer-events:none;}
+
+/* Habit Banner */
+.habit-entry{background:linear-gradient(135deg,#111827,#1F2937);color:#fff;border-radius:var(--radius);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;box-shadow:0 10px 24px rgba(17,24,39,.14);margin-bottom:22px;transition:.15s;}
+.habit-entry:active{transform:scale(.98);}
+.habit-entry h3{margin:0 0 3px;font-size:16px;font-weight:800;}
+.habit-entry p{margin:0;font-size:12px;color:#D1D5DB;}
+.habit-go{background:#22C55E;color:#052E16;font-weight:800;font-size:13px;padding:8px 13px;border-radius:12px;white-space:nowrap;pointer-events:none;}
+
+/* Results Area */
+.result-area{display:none;animation:fadeUp .22s ease;}
+.result-area.show{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.goal-tip{background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;border-radius:14px;padding:11px 14px;font-size:13px;font-weight:600;margin-bottom:14px;}
+.card-list{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:18px;}
+@media(min-width:560px){.card-list{grid-template-columns:1fr 1fr;}}
+.s-card{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:15px;cursor:pointer;transition:.15s;overflow:hidden;}
+.s-card:active{transform:scale(.98);}
+.s-card:hover{border-color:#CBD5E1;}
+.s-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;}
+.s-name{font-size:16px;font-weight:800;display:flex;align-items:center;gap:7px;}
+.dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.dot.easy{background:var(--green);}.dot.mid{background:var(--amber);}.dot.hard{background:var(--red);}
+.s-verdict{font-size:13px;color:var(--muted);margin:0;line-height:1.45;}
+.s-foot{margin-top:10px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--accent);font-weight:700;}
+.stamp{position:absolute;right:10px;top:10px;border:2px solid var(--green);color:var(--green);background:rgba(236,253,245,.95);font-size:11px;font-weight:900;padding:2px 7px;border-radius:6px;transform:rotate(8deg);pointer-events:none;}
+
+.all-toggle{text-align:center;margin-top:12px;}
+.text-link{background:none;border:none;color:var(--muted);font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer;padding:8px 12px;}
+
+/* References & Footer */
+.refs-box{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:12px;color:var(--muted);}
+.refs-box summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between;}
+.refs-box summary::-webkit-details-marker{display:none;}
+.refs-box ul{margin:10px 0 2px;padding-left:18px;line-height:1.7;}
+.refs-box li{margin-bottom:4px;}
+.disclaimer{text-align:center;font-size:11px;color:#9CA3AF;margin-top:18px;line-height:1.6;}
+
+/* Modal */
+.modal-mask{position:fixed;inset:0;background:rgba(17,24,39,.55);backdrop-filter:blur(3px);z-index:100;display:none;align-items:flex-end;justify-content:center;padding:0;}
+.modal-mask.open{display:flex;}
+@media(min-width:560px){.modal-mask{align-items:center;padding:18px;}}
+.modal{background:#fff;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:24px 24px 0 0;padding:20px 18px 28px;animation:slideUp .22s ease;position:relative;}
+@media(min-width:560px){.modal{border-radius:24px;}}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.m-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;}
+.m-title{margin:0;font-size:21px;font-weight:900;display:flex;align-items:center;gap:8px;}
+.m-close{border:none;background:#F3F4F6;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;flex-shrink:0;display:grid;place-items:center;}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.tag-pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;}
+.tag-pill.easy{background:var(--green-bg);color:var(--green);}
+.tag-pill.mid{background:var(--amber-bg);color:var(--amber);}
+.tag-pill.hard{background:var(--red-bg);color:var(--red);}
+.tag-pill.habit{background:#EFF6FF;color:#1D4ED8;}
+.verdict-box{background:#F8FAFC;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:700;margin-bottom:16px;border-left:4px solid var(--brand);}
+
+/* Signature Interactive Engine Box */
+.lab-box{background:#F9FAFB;border:1.5px solid var(--line);border-radius:16px;padding:15px;margin-bottom:16px;}
+.lab-head{font-size:13px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:6px;color:var(--brand);}
+.seg-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.seg-btn{flex:1;min-width:86px;background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:8px 10px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s;text-align:center;}
+.seg-btn.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+.bar-track{height:26px;border-radius:13px;background:#E5E7EB;overflow:hidden;display:flex;margin:10px 0;}
+.bar-good{background:linear-gradient(90deg,#16A34A,#22C55E);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;transition:width .25s;}
+.bar-bad{background:#9CA3AF;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:width .25s;}
+.lab-out{font-size:13px;color:var(--ink);background:#fff;border-radius:12px;padding:11px 12px;border:1px solid var(--line);line-height:1.55;}
+.flip-card{background:#111827;color:#fff;border-radius:14px;padding:16px;text-align:center;cursor:pointer;transition:.2s;}
+.flip-card.flipped{background:var(--amber-bg);color:#78350F;border:1.5px solid #FCD34D;}
+.flip-hint{font-size:11px;opacity:.75;margin-top:8px;}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.chk-btn{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:9px 10px;font-size:12px;font-weight:700;cursor:pointer;text-align:left;transition:.15s;}
+.chk-btn.on{border-color:var(--green);background:var(--green-bg);color:#14532D;}
+.chk-btn.warn.on{border-color:var(--red);background:var(--red-bg);color:#991B1B;}
+
+/* Info Blocks */
+.info-block{margin-bottom:14px;}
+.info-block h4{margin:0 0 6px;font-size:13px;font-weight:800;color:var(--ink);}
+.info-block p{margin:0;font-size:13px;color:#374151;line-height:1.55;}
+.pitfall{background:var(--red-bg);color:#991B1B;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;margin-bottom:14px;line-height:1.55;}
+details.sci{border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:16px;font-size:12px;color:var(--muted);}
+details.sci summary{cursor:pointer;font-weight:700;color:var(--ink);}
+details.sci p{margin:8px 0 0;line-height:1.55;}
+
+.primary-btn{width:100%;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;background:var(--brand);color:#fff;transition:.15s;}
+.primary-btn:active{transform:scale(.98);}
+.primary-btn.saved{background:var(--green);}
+.sub-btn{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;background:#fff;color:var(--ink);margin-top:8px;}
+
+/* Habit Modal */
+.habit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 16px;}
+.h-btn{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 10px;text-align:left;cursor:pointer;transition:.15s;}
+.h-btn.on{border-color:var(--green);background:var(--green-bg);}
+.h-ico{font-size:20px;display:block;margin-bottom:4px;pointer-events:none;}
+.h-txt{font-size:13px;font-weight:800;display:block;pointer-events:none;}
+.h-sub{font-size:11px;color:var(--muted);display:block;margin-top:2px;pointer-events:none;}
+.save-banner{background:#ECFDF5;border:1.5px solid #A7F3D0;border-radius:14px;padding:12px 14px;text-align:center;margin-bottom:14px;}
+.save-num{font-size:28px;font-weight:900;color:var(--green);}
+
+/* Poster Modal */
+.poster-preview{width:100%;border-radius:16px;border:1px solid var(--line);display:block;margin:12px 0;}
+.pick-pills{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px;max-height:150px;overflow-y:auto;}
+.pick-pill{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;}
+.pick-pill.on{background:var(--green-bg);border-color:var(--green);color:#14532D;}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;z-index:200;opacity:0;pointer-events:none;transition:.2s;max-width:90vw;text-align:center;}
+.toast.show{opacity:1;bottom:34px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="logo"><span class="logo-badge">💊</span>补剂研究所</div>
+    <button class="wallet-btn" data-action="open-poster">🛡️ 省钱海报 <span class="amt" id="topSave">¥0</span></button>
+  </header>
+
+  <section class="hero">
+    <h1>买补剂前，先照一照</h1>
+    <p>10秒防坑 · <span id="heroCount">35</span>种热门补剂 · 能靠吃饭和作息省下的直接拦住</p>
+  </section>
+
+  <div class="search-box">
+    <span class="search-ico">🔍</span>
+    <input id="searchInput" type="text" placeholder="搜你正想买的那一瓶，如 鱼油、NMN、褪黑素、K2…">
+    <button class="clear-btn" id="clearSearch" data-action="clear-search">✕</button>
+  </div>
+  <div class="hot-row">
+    <span>常照：</span>
+    <button class="hot-chip" data-action="quick-open" data-id="fishoil">深海鱼油</button>
+    <button class="hot-chip" data-action="quick-open" data-id="melatonin">褪黑素</button>
+    <button class="hot-chip" data-action="quick-open" data-id="nmn">NMN</button>
+    <button class="hot-chip" data-action="quick-open" data-id="magnesium">镁</button>
+    <button class="hot-chip" data-action="quick-open" data-id="coq10">辅酶Q10</button>
+  </div>
+
+  <div class="sec-title">
+    <span>你想解决什么问题？</span>
+    <span id="goalResetWrap"></span>
+  </div>
+  <div class="goal-grid" id="goalGrid"></div>
+
+  <div class="habit-entry" data-action="open-habit">
+    <div>
+      <h3>🍽️ 10秒饭桌与作息自查</h3>
+      <p id="habitSub">勾出日常习惯，看看今年能省下多少冤枉钱</p>
+    </div>
+    <span class="habit-go">去测测 →</span>
+  </div>
+
+  <section class="result-area" id="resultArea">
+    <div class="goal-tip" id="goalTip" style="display:none;"></div>
+    <div class="card-list" id="cardList"></div>
+  </section>
+
+  <div class="all-toggle">
+    <button class="text-link" id="toggleAllBtn" data-action="toggle-all">展开全部 35 款补剂图鉴 ↓</button>
+  </div>
+
+  <details class="refs-box">
+    <summary>📚 主要参考指南与权威依据 <span>▾</span></summary>
+    <ul>
+      <li><strong>NIH Office of Dietary Supplements (ODS)</strong> — Health Professional Fact Sheets（维D、钙、铁、镁、锌、硒、叶酸、维A/B/C/E/K、Omega-3、益生菌等剂量与安全上限参考）</li>
+      <li><strong>中国营养学会</strong> — 《中国居民膳食营养素参考摄入量（2023版）》</li>
+      <li><strong>ISSN（国际运动营养学会）立场声明</strong> — 一水肌酸、蛋白质与 β-丙氨酸运动表现实证综述</li>
+      <li><strong>AASM（美国睡眠医学会）临床指南</strong> — 成人慢性失眠与昼夜节律障碍中褪黑素使用建议</li>
+      <li><strong>WGO（世界胃肠病学组织）全球指南</strong> — 益生菌与益生元菌株特异性循证分级</li>
+      <li><strong>NEI / AREDS2 临床研究</strong> — 叶黄素与玉米黄质对黄斑健康的循证结论</li>
+      <li><strong>OARSI / ACR 骨关节炎管理指南</strong> — 氨糖软骨素循证评价与减重/肌力训练核心建议</li>
+      <li><strong>药物相互作用参考</strong> — FDA / MedlinePlus 关于高剂量 Omega-3 出血风险、辅酶 Q10 与维生素 K2 影响华法林抗凝效果之用药警示</li>
+    </ul>
+  </details>
+
+  <p class="disclaimer">
+    仅作普通消费者选购参考，不构成医疗诊断或用药建议。<br>
+    已确诊营养缺乏、慢病、孕期哺乳期或正在服用处方药（尤其是抗凝药）者，请遵医嘱，切勿自行停用或盲补。
+  </p>
+</div>
+
+<!-- Detail Modal -->
+<div class="modal-mask" id="detailMask" data-action="close-mask">
+  <div class="modal" id="detailModal"></div>
+</div>
+
+<!-- Habit Modal -->
+<div class="modal-mask" id="habitMask" data-action="close-mask">
+  <div class="modal">
+    <div class="m-head">
+      <h2 class="m-title">🍽️ 10秒饭桌与作息自查</h2>
+      <button class="m-close" data-action="close-all">✕</button>
+    </div>
+    <p style="margin:0;font-size:13px;color:var(--muted);">只为<strong>真正对应</strong>的补剂盖章：勾哪项就只拦哪项，靠饮食难凑够的肌酸、辅酶Q10等不会被误盖。</p>
+    <div class="habit-grid" id="habitGrid"></div>
+    <div class="save-banner">
+      <div style="font-size:12px;color:#065F46;font-weight:700;">模拟避免的年度补剂开支</div>
+      <div class="save-num" id="habitSaveNum">¥0</div>
+      <div style="font-size:12px;color:#047857;" id="habitSaveNote">点选上方习惯立即测算</div>
+    </div>
+    <button class="primary-btn" data-action="go-poster-from-habit">生成我的「钱包保卫战」海报 →</button>
+  </div>
+</div>
+
+<!-- Poster Modal -->
+<div class="modal-mask" id="posterMask" data-action="close-mask">
+  <div class="modal">
+    <div class="m-head">
+      <h2 class="m-title">🛡️ 我的钱包保卫战</h2>
+      <button class="m-close" data-action="close-all">✕</button>
+    </div>
+    <p style="margin:0;font-size:13px;color:var(--muted);">勾选你原本打算买、现在决定省下的补剂（会自动重绘海报）：</p>
+    <div class="pick-pills" id="posterPicks"></div>
+    <canvas id="posterCanvas" width="750" height="1060" style="display:none;"></canvas>
+    <img id="posterImg" class="poster-preview" alt="我的钱包保卫战海报">
+    <p style="text-align:center;font-size:12px;color:var(--muted);margin:0 0 10px;">📱 微信/手机端请<strong>长按上方图片</strong>保存发给家人</p>
+    <button class="primary-btn" data-action="download-poster">下载高清海报图片</button>
+    <button class="sub-btn" data-action="copy-text">复制精简文字版（发微信群）</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const GOALS = [
+  {id:'sleep', ico:'🌙', lbl:'睡得更好', tip:'助眠补剂不是安眠药：白天晒太阳 + 睡前1小时暗光，比90%网红软糖管用。'},
+  {id:'fitness', ico:'💪', lbl:'增肌变强', tip:'健身补剂里真有硬核实证的屈指可数（肌酸、蛋白粉、咖啡因），其余大多是营销。'},
+  {id:'beauty', ico:'✨', lbl:'美容抗衰', tip:'抗衰性价比天花板是「物理防晒 + 睡够 + 控糖」，别指望一瓶口服液逆龄。'},
+  {id:'energy', ico:'🧠', lbl:'精力专注', tip:'总犯困先查睡眠、缺铁和维D，盲吃提神补剂只会透支。'},
+  {id:'heart', ico:'❤️', lbl:'心血管', tip:'护心先看控油控盐和运动，鱼油看高EPA，辅酶Q10别盲跟；吃抗凝药者选补剂务必先查相互作用。'},
+  {id:'gut', ico:'🦠', lbl:'肠胃健康', tip:'平时吃够蔬菜全谷物+无糖酸奶，比天天吞几百亿益生菌更养原住好菌。'},
+  {id:'joint', ico:'🦴', lbl:'骨骼关节', tip:'补钙喝骨头汤≈白喝！关节痛减重+练腿部肌肉往往比吃氨糖更有效。'},
+  {id:'eye', ico:'👀', lbl:'眼睛健康', tip:'叶黄素治不了近视和白内障，常吃深绿叶菜+蛋黄就能省下这笔钱。'},
+  {id:'daily', ico:'🥗', lbl:'日常营养', tip:'饮食均衡的人不需要把复合维生素当饭吃，缺啥补啥最省钱。'}
+];
+
+// 严格 1-对-多 映射：只覆盖真正能被该习惯平替的补剂（肌酸、辅酶Q10、氨糖、维K2等均不被日常习惯误盖）
+const HABITS = [
+  {id:'fish', ico:'🐟', txt:'每周吃2次深海鱼', sub:'三文鱼/青花鱼/沙丁鱼', covers:['fishoil'], stamp:'饭桌已够'},
+  {id:'sun', ico:'☀️', txt:'常在白天晒太阳', sub:'不隔玻璃露胳膊腿15分钟', covers:['vd3'], stamp:'晒太阳已够'},
+  {id:'veg', ico:'🥬', txt:'每天吃够深绿叶菜', sub:'菠菜/西兰花/油菜等', covers:['lutein','magnesium','folate','fiber'], stamp:'饭桌已够'},
+  {id:'dairy', ico:'🥛', txt:'每天喝奶或吃豆腐', sub:'牛奶300ml+豆制品', covers:['calcium'], stamp:'饭桌已够'},
+  {id:'yogurt', ico:'🥣', txt:'常吃无糖酸奶/发酵食', sub:'配合粗粮蔬果', covers:['probiotics'], stamp:'饭桌已够'},
+  {id:'dark', ico:'📵', txt:'睡前1小时少刷手机', sub:'调暗灯光作息规律', covers:['melatonin','gaba','theanine'], stamp:'作息已够'},
+  {id:'meat', ico:'🥩', txt:'蛋肉鱼吃得够', sub:'不挑食不节食', covers:['protein','bcaa','collagen','b12','zinc'], stamp:'饭桌已够'},
+  {id:'fruit', ico:'🍊', txt:'每天吃新鲜水果', sub:'橙子/猕猴桃/彩椒等', covers:['vc','grape','astaxanthin'], stamp:'饭桌已够'}
+];
+
+// 5 Engines: inspect | pk | flip | switch | builder
+const SUPPS = [
+  {id:'fishoil', ico:'🐟', name:'深海鱼油', price:480, diff:'mid', goals:['heart','energy','eye','daily'],
+   verdict:'抗炎护心看高EPA比例，别花大钱买70%杂油。',
+   food:'每周吃 2~3 次巴掌大三文鱼、青花鱼或沙丁鱼即可达标。',
+   pitfall:'只看正面“1000mg鱼油”不看背面 EPA+DHA 实标；吃完狂打鱼腥嗝可能是油已氧化。大剂量鱼油（通常 >3g/天）可能增加出血风险，服用华法林、阿司匹林等抗凝/抗血小板药物或术前人群务必遵医嘱。',
+   sci:'临床抗炎与控血脂通常看 EPA+DHA 总量及 EPA 占比（≥60%）；EE 型随含油脂正餐服用可大幅缩小与 rTG 型的吸收差距；新鲜度参考 IFOS 的 TOTOX < 26；高剂量 Omega-3 具有轻度抗血小板作用，需留意出血风险。',
+   lab:{type:'inspect', title:'胶囊解剖：看看钱花在哪', opts:[
+     {lbl:'普通30%款', good:30, txt:'每1000mg里只有300mg有效EPA+DHA，剩下700mg全是杂油，想凑抗炎量得吞6~7粒。'},
+     {lbl:'高纯85%款', good:85, txt:'有效成分占85%，杂油极少。预算有限选高纯EE型+随含油正餐吃，性价比最高。'},
+     {lbl:'高EPA抗炎款', good:90, txt:'EPA占比高（≥2:1），更适合抗炎、控血脂和运动恢复；但别盲目超3g/天，服抗凝药者需先问医生。'}
+   ]}},
+
+  {id:'vd3', ico:'☀️', name:'维生素D3', price:180, diff:'hard', goals:['joint','daily','energy'],
+   verdict:'室内上班族最易缺的少数真刚需，靠吃饭极难凑够，选D3别选D2。',
+   food:'纯靠吃饭几乎凑不够！最省钱的替代方式是白天户外露胳膊腿晒太阳15分钟（不能隔玻璃）。',
+   pitfall:'以为隔着窗户晒太阳有用（玻璃会挡掉合成维D的UVB）；日常盲吃上万IU超大剂量。',
+   sci:'维D3提升血清25(OH)D效率优于D2。常规日常补充多为800~2000 IU，建议先体检抽血再定剂量；户外日照充足者可明显减少额外补充需求。',
+   lab:{type:'inspect', title:'IU 与 微克 换算器（1微克 = 40 IU）', opts:[
+     {lbl:'日常 1000 IU', good:40, txt:'= 25 微克。适合多数少晒太阳的成年人日常温和补缺，随含油餐吃吸收更好。'},
+     {lbl:'强化 2000 IU', good:70, txt:'= 50 微克。体检偏低者常用档位，建议3个月后复查血值。'},
+     {lbl:'警惕 10000 IU', good:100, txt:'= 250 微克。属于高剂量干预，长期盲吃有高血钙风险，务必遵医嘱。'}
+   ]}},
+
+  {id:'magnesium', ico:'🧘', name:'镁', price:260, diff:'easy', goals:['sleep','fitness','daily'],
+   verdict:'助眠放松认准甘氨酸镁，买成氧化镁基本等于温和泻药。',
+   food:'每天1大盘深绿叶菜 + 1小把南瓜籽/杏仁 + 燕麦杂粮就能补大半。',
+   pitfall:'瓶身大字写“每粒500mg镁”，实际是化合物总重，真正含的元素镁可能不到80mg。',
+   sci:'氧化镁吸收率低易致腹泻；甘氨酸镁胃肠耐受好，常用于晚间放松；成年人补剂来源镁建议控制在350mg/天以内（不含食物来源）。',
+   lab:{type:'inspect', title:'元素镁照妖镜（别被总重量骗了）', opts:[
+     {lbl:'氧化镁(便宜坑)', good:20, txt:'虽然标称含量高，但人体吸收率极低，留在肠道里吸水，最容易拉肚子。'},
+     {lbl:'柠檬酸镁', good:65, txt:'吸收不错、性价比高，适合日常补缺；肠胃偏敏感者略易通便。'},
+     {lbl:'甘氨酸镁', good:90, txt:'吸收好且温和不拉肚子，适合睡前放松肌肉和神经。认准背面“元素镁”克数。'}
+   ]}},
+
+  {id:'melatonin', ico:'🌙', name:'褪黑素', price:240, diff:'easy', goals:['sleep'],
+   verdict:'它是倒时差/调生物钟开关，不是安眠药，别买10mg大剂量软糖！',
+   food:'免费平替：白天晒太阳15分钟 + 睡前1小时调暗灯光放下手机（蓝光会直接打掉自带褪黑素）。',
+   pitfall:'迷信5~10mg网红软糖，吃多了第二天头昏做噩梦；把长期焦虑失眠全指望它；孕期/哺乳期及服用抗凝药、抗抑郁药者慎用。',
+   sci:'低剂量（0.3~1mg）生理浓度即可触发入睡信号，主要用于时差、倒班或睡眠相位延迟；AASM指南不推荐用于成人慢性失眠常规治疗。',
+   lab:{type:'switch', title:'3秒自测：我该吃多少？', opts:[
+     {lbl:'倒时差/熬夜调作息', txt:'✅ 对症！选 0.3~1mg 极低剂量，睡前30~60分钟吃，短期用几天即可。'},
+     {lbl:'5~10mg 网红软糖', txt:'⚠️ 剂量严重偏高！容易宿醉头昏、做怪梦，还白吃一堆糖。'},
+     {lbl:'压力大/半夜总醒', txt:'❌ 不对症！褪黑素不管维持深睡，先调睡前暗光、戒下午咖啡或看睡眠门诊。'}
+   ]}},
+
+  {id:'probiotics', ico:'🦠', name:'益生菌', price:520, diff:'easy', goals:['gut'],
+   verdict:'没写“菌株身份证号”的都是开盲盒，日常养菌靠吃膳食纤维。',
+   food:'每天1杯无糖低温冷藏酸奶 + 燕麦/豆类/洋葱/西兰花（给肠道原住好菌喂饭）。',
+   pitfall:'把常温含糖乳酸菌饮料当补剂；拿超过40℃的热水冲服把活菌全烫死。',
+   sci:'益生菌功效具有严格菌株特异性（如LGG、布拉氏酵母菌用于抗生素相关性腹泻，BB-12/HN019用于排便），健康人无需常年盲吃。',
+   lab:{type:'switch', title:'菌株身份证：对症查编号', opts:[
+     {lbl:'拉肚子/吃抗生素', txt:'认准编号：鼠李糖乳杆菌 LGG、布拉氏酵母菌 CNCM I-745（需与抗生素错开2小时）。'},
+     {lbl:'排便费劲/便秘', txt:'认准编号：动物双歧杆菌 BB-12、乳双歧杆菌 HN019；同时必须多喝水+吃蔬菜。'},
+     {lbl:'肠胃挺好想保养', txt:'💰 直接省钱！花钱买活菌不如每天多吃一盘菜和一杯无糖酸奶。'}
+   ]}},
+
+  {id:'nmn', ico:'⏳', name:'NMN', price:1800, diff:'easy', goals:['beauty','energy'],
+   verdict:'天价抗衰明星，目前人体抗衰老硬核实证极弱，钱包重灾区。',
+   food:'提升细胞活力的免费顶配：规律力量训练 + 有氧运动 + 睡够7~8小时 + 控糖。',
+   pitfall:'拿“小鼠延寿实验”当“人类长生不老”卖几千块一瓶；商家各种“第N代提纯”文字游戏。',
+   sci:'目前人体临床试验多为小样本短期研究，仅观察到血液NAD+指标升高，尚无确凿证据证明其能延长人类寿命或逆转衰老。',
+   lab:{type:'flip', title:'点击翻牌：拆穿抗衰宣传', front:'商家大字：「细胞级逆龄！诺奖背书，吃出年轻态！」', back:'真相：目前延寿证据主要停留在小鼠身上。花几千块买NMN，不如坚持每周3次运动+早睡，对代谢和机能的改善强得多。'}},
+
+  {id:'collagen', ico:'✨', name:'胶原蛋白肽', price:960, diff:'easy', goals:['beauty','joint'],
+   verdict:'吃进去都会拆成氨基酸/短肽，防晒和吃够蛋白质比喝它管用十倍。',
+   food:'每天吃够鸡蛋、瘦肉、鱼虾 + 维C水果（橙子/彩椒），做好硬防晒。',
+   pitfall:'喝完觉得皮肤变亮，往往是因为产品里加了糖、维C或刚好你那阵子多喝了水。',
+   sci:'口服水解胶原肽在小样本研究中对皮肤含水量有轻微正向提示，但性价比远低于基础防晒与均衡蛋白摄入。',
+   lab:{type:'flip', title:'点击翻牌：宣传 vs 人体证据', front:'商家大字：「小分子直达真皮层，喝出嘭嘭少女肌！」', back:'真相：胶原蛋白不是“吃哪补哪”。如果平时连防晒霜都不涂、蛋白质都吃不够，喝再贵的胶原饮都是交智商税。'}},
+
+  {id:'creatine', ico:'⚡', name:'一水肌酸', price:180, diff:'hard', goals:['fitness','energy'],
+   verdict:'健身界实证最硬的良心补剂，但只买最便宜的“一水肌酸”！',
+   food:'每公斤生牛肉仅含约4.5~5g肌酸，想凑够5g得每天啃约2斤多生牛肉，增肌党直接买粉更划算。',
+   pitfall:'花3倍价钱买盐酸肌酸、液体肌酸等“升级版”；没必要做20g/天的冲击期（易拉肚子）。',
+   sci:'每日3~5g一水肌酸可显著提升高强度爆发力与瘦体重，近年研究亦显示对睡眠不足下的认知疲劳有一定辅助支持。',
+   lab:{type:'pk', title:'盲盒PK：普通款 vs 高价网红款', opts:[
+     {lbl:'基础一水肌酸（约¥0.6/天）', txt:'✅ 完胜！全球95%以上的有效临床研究都是用它做的，认准纯一水肌酸粉即可。'},
+     {lbl:'高价盐酸/复合肌酸（约¥2.5/天）', txt:'❌ 智商税！商家吹“吸收更快不储水”，实际运动表现并没有比一水肌酸更强。'}
+   ]}},
+
+  {id:'protein', ico:'🥛', name:'蛋白粉', price:480, diff:'easy', goals:['fitness','daily'],
+   verdict:'它就是脱脂脱水的奶制品，不是激素！饭吃不够再拿它补。',
+   food:'1勺蛋白粉(约24g蛋白) ≈ 4个大鸡蛋 ≈ 120g鸡胸肉 ≈ 750ml牛奶。',
+   pitfall:'以为喝了就会长成施瓦辛格；或者平时大鱼大肉蛋白质早够了还硬喝。',
+   sci:'乳清蛋白吸收快、氨基酸谱完整；乳糖不耐受可选分离乳清或大豆/豌豆蛋白。健康肾脏人群正常摄入安全。',
+   lab:{type:'inspect', title:'一勺蛋白粉 ≈ 多少鸡蛋？', opts:[
+     {lbl:'1勺蛋白粉(约¥3.5)', good:80, txt:'提供约24g优质蛋白，几乎无多余脂肪，冲泡30秒搞定，适合没空做饭的健身党。'},
+     {lbl:'4个水煮蛋(约¥4)', good:80, txt:'同样约24g蛋白，但自带4个蛋黄的热量与脂肪，饱腹感更强。'},
+     {lbl:'120g鸡胸肉(约¥3)', good:85, txt:'性价比最高，能好好吃饭就完全没必要买蛋白粉。'}
+   ]}},
+
+  {id:'calcium', ico:'🦴', name:'钙', price:240, diff:'easy', goals:['joint','daily'],
+   verdict:'骨头汤几乎不补钙！先算餐盘，不够800mg再补小剂量。',
+   food:'1大杯牛奶300ml(约300mg) + 100g北豆腐(约150mg) + 1盘深绿叶菜(约150mg) + 1杯无糖酸奶(约180mg) 就接近800mg。',
+   pitfall:'迷信大骨汤补钙；胃酸弱的长辈买便宜碳酸钙导致胃胀便秘（应选柠檬酸钙）。',
+   sci:'成人每日推荐钙约800mg。单次补钙超500mg吸收率会下降，且需配合维D3促进吸收。',
+   lab:{type:'builder', title:'餐盘拼图：点选你今天吃的，凑够800mg', target:800, unit:'mg', items:[
+     {lbl:'🥛 牛奶300ml', val:300},
+     {lbl:'🧈 北豆腐100g', val:150},
+     {lbl:'🥬 绿叶菜1盘', val:150},
+     {lbl:'🥣 无糖酸奶1杯', val:180},
+     {lbl:'🍲 浓白大骨汤1碗', val:15, warn:true}
+   ], note:'大骨汤里飘的是脂肪不是钙，喝一锅都不如喝半杯牛奶！'}},
+
+  {id:'multi', ico:'🌈', name:'复合维生素', price:360, diff:'easy', goals:['daily'],
+   verdict:'挑食外卖党的兜底保险，但和其他补剂混吃极易重复超标。',
+   food:'每天保证主食粗细搭配 + 1斤蔬菜 + 蛋奶肉，基本不用吃它。',
+   pitfall:'一边吃复合维生素，一边又单独吃维D、维A、锌、B族，脂溶性维生素容易叠加超量。',
+   sci:'复合维生素属于低剂量广谱兜底，不能替代蔬菜里的膳食纤维与植物化学物。',
+   lab:{type:'builder', title:'重复叠叠乐：勾选你同时在吃的其他补剂', mode:'stack', items:[
+     {lbl:'☀️ 单独维D3', msg:'维D叠加，注意总IU'},
+     {lbl:'🥕 单独维A/护眼丸', msg:'⚠️ 维A属脂溶性，叠加易蓄积超标！', warn:true},
+     {lbl:'🔋 单独B族', msg:'水溶性虽可排出，但纯属花两份钱'},
+     {lbl:'🛡️ 单独锌片', msg:'⚠️ 长期总锌超40mg易伤胃且耗铜！', warn:true}
+   ]}},
+
+  {id:'lutein', ico:'👀', name:'叶黄素', price:320, diff:'easy', goals:['eye'],
+   verdict:'治不了近视和白内障！爱吃深绿叶菜和蛋黄的人直接省钱。',
+   food:'100g熟菠菜约含11~12mg叶黄素+玉米黄质，再配2个带黄鸡蛋，轻松超过日常推荐的10mg。',
+   pitfall:'给近视孩子狂喂叶黄素软糖指望降度数；买每粒只有1~2mg的“概念添加”款。',
+   sci:'AREDS2研究支持10mg叶黄素+2mg玉米黄质辅助延缓老年黄斑变性进展，对屈光不正（近视）无效。',
+   lab:{type:'flip', title:'点击翻牌：护眼软糖真相', front:'商家大字：「每天两颗叶黄素软糖，缓解近视护眼神器！」', back:'真相：叶黄素不能降低近视度数！软糖往往含糖高、叶黄素少，不如每天吃盘菠菜+看远方休息。'}},
+
+  {id:'coq10', ico:'❤️', name:'辅酶Q10', price:480, diff:'hard', goals:['heart','energy'],
+   verdict:'吃他汀降脂药或高龄精力差再考虑，年轻健康人别盲跟。',
+   food:'每100g牛肉仅含约3mg辅酶Q10，想靠吃饭凑够100mg得每天啃约3.3公斤（6~7斤）牛肉！真需要时直接买补剂。',
+   pitfall:'辅酶Q10结构类似维生素K，可能与华法林发生相互作用并减弱抗凝效果，服用华法林者务必先咨询医生！预算有限不必死磕“还原型泛醇”，普通泛醌随含油饭吃吸收也不错。',
+   sci:'他汀类药物会抑制体内辅酶Q10合成，此类人群补充较有意义；健康年轻人自身合成通常充足；与华法林合用可能降低INR值，需严密监测。',
+   lab:{type:'switch', title:'测测你需不需要花这笔钱？', opts:[
+     {lbl:'在吃他汀/中老年护心', txt:'✅ 可考虑！建议100~200mg/天，随含油脂正餐服用（若同时吃华法林务必先问医生）。'},
+     {lbl:'在吃华法林等抗凝药', txt:'🔴 切勿自行吃！辅酶Q10可能减弱华法林抗凝效果，必须遵医嘱。'},
+     {lbl:'年轻熬夜党想提神', txt:'💰 先别买！早睡1小时+查铁和维D，比吃Q10管用且省钱。'}
+   ]}},
+
+  {id:'vb', ico:'🔋', name:'维生素B族', price:180, diff:'easy', goals:['energy','daily'],
+   verdict:'尿变荧光黄说明吃超了在排走，别迷信“超高剂量B100”。',
+   food:'一半白米换成燕麦糙米 + 蛋肉 + 偶尔吃点瘦猪肉/动物肝脏就够。',
+   pitfall:'以为尿越黄吸收越好（其实是多余的B2被肾脏排掉了）；长期吃超大剂量B6可能伤神经。',
+   sci:'B族是水溶性辅酶，代谢耗能大或纯吃精米白面人群易缺，常规100%~200%日推荐量即可。',
+   lab:{type:'inspect', title:'尿变荧光黄是怎么回事？', opts:[
+     {lbl:'常规温和款(1~2倍日需)', good:85, txt:'够用、省钱、身体负担小，适合饮食精细或口腔易溃疡期短期补。'},
+     {lbl:'巨量B100款(几十倍日需)', good:25, txt:'大部分直接随尿液变成“昂贵的荧光黄”，长期大剂量B6还有神经毒性风险。'}
+   ]}},
+
+  {id:'vc', ico:'🍊', name:'维生素C', price:150, diff:'easy', goals:['daily','beauty'],
+   verdict:'预防不了感冒！药店3块钱一瓶的VC和300块的网红款本质一样。',
+   food:'半个彩椒、2个猕猴桃或1个大橙子，VC就超过100mg了。',
+   pitfall:'狂喝1000mg泡腾片（吸收率暴跌还多吞钠和糖）；以为天然提取VC比合成VC神奇。',
+   sci:'VC单次超200mg吸收率显著下降，高剂量（>2000mg/天）增加草酸钙肾结石与腹泻风险。',
+   lab:{type:'inspect', title:'剂量吸收照妖镜：100mg vs 1000mg', opts:[
+     {lbl:'100mg(1个橙子/普通片)', good:90, txt:'吸收率高达80%~90%，花小钱办大事，日常完全够用。'},
+     {lbl:'1000mg网红泡腾片', good:35, txt:'吸收率直接腰斩，多余的全尿走，还可能摄入额外糖分和钠，长期易增结石风险。'}
+   ]}},
+
+  {id:'iron', ico:'🩸', name:'铁', price:200, diff:'mid', goals:['energy','daily'],
+   verdict:'红枣红糖补铁极弱！但没体检确诊缺铁千万别瞎补。',
+   food:'每周吃2次鸭血、猪肝或瘦牛肉，配维C水果促吸收，避开浓茶咖啡。',
+   pitfall:'经期靠喝红糖水吃红枣补铁；不抽血查铁蛋白就盲吃铁剂（铁过载会伤肝）。',
+   sci:'血红素铁（动物红肉/血制品）吸收率远高于植物铁；补剂建议先查血常规与血清铁蛋白。',
+   lab:{type:'pk', title:'补铁大PK：谁是真王者？', opts:[
+     {lbl:'鸭血/瘦牛肉 + 橙子', txt:'✅ 吸收率高！动物血红素铁好吸收，维C还能帮植物铁加buff。'},
+     {lbl:'红枣 + 红糖水', txt:'❌ 铁含量极低且难吸收，喝进去99%是糖，补不了血只长肉。'}
+   ]}},
+
+  {id:'theanine', ico:'🍵', name:'L-茶氨酸', price:260, diff:'easy', goals:['sleep','energy'],
+   verdict:'给“躺下脑子放电影”按静音，温和放松不犯困，不是催眠药。',
+   food:'绿茶/乌龙茶里天然就有，但晚上喝茶带咖啡因反睡不着，可下午喝+睡前写待办清脑。',
+   pitfall:'指望吃一颗10分钟倒头就睡；它更擅长降焦虑，白天配咖啡还能防心慌手抖。',
+   sci:'常见剂量为100~200mg，可促进大脑α波活动，缓解轻度精神紧绷。',
+   lab:{type:'switch', title:'白天吃 vs 晚上吃', opts:[
+     {lbl:'白天配咖啡(100~200mg)', txt:'✅ 黄金搭档！保留咖啡提神，同时压住心慌焦躁感。'},
+     {lbl:'睡前脑子停不下来', txt:'✅ 温和降噪，适合思虑过多型；但严重失眠别单靠它。'}
+   ]}},
+
+  {id:'gaba', ico:'🍬', name:'GABA助眠糖', price:360, diff:'easy', goals:['sleep'],
+   verdict:'网红晚安奶/软糖常客，营销远大于实证，大多是吃个心理安慰。',
+   food:'睡前洗热水澡（降温催眠）+ 4-7-8慢呼吸；日常糙米、番茄、发酵食也有。',
+   pitfall:'花几百块买“晚安软糖”，配料表第一位是白砂糖或麦芽糖浆。',
+   sci:'外源口服GABA能否有效穿过人体血脑屏障一直存在学术争议，目前高质量临床证据有限。',
+   lab:{type:'flip', title:'点击翻牌：晚安软糖真相', front:'商家大字：「30分钟自然入睡！0依赖植物舒缓软糖！」', back:'真相：吃进肚子的GABA很难直接穿过“血脑屏障”进大脑，很多爆款软糖只是糖分+安慰剂效应。'}},
+
+  {id:'ashwa', ico:'🌿', name:'南非醉茄', price:300, diff:'mid', goals:['sleep','energy','fitness'],
+   verdict:'给长期高压、累极却睡不着的人降压，但不能当糖豆常年吃。',
+   food:'傍晚适度有氧 + 睡前断工作消息 + 下午2点后不靠浓咖啡硬撑。',
+   pitfall:'天天吃半年不停（部分人会出现情绪麻木）；甲亢、孕妇、肝功能异常者别碰。',
+   sci:'部分随机对照研究显示其可降低皮质醇与主观压力评分；建议周期性使用（如用2个月停几周），极少数病例报告肝损伤需留意。',
+   lab:{type:'switch', title:'使用红绿灯自查', opts:[
+     {lbl:'高压焦虑/精力透支', txt:'🟡 可短期试2个月观察，认准 KSM-66 或 Sensoril 标准化提取物。'},
+     {lbl:'甲亢/孕妇/肝不好', txt:'🔴 直接避坑！可能影响甲状腺激素或增加肝脏负担。'}
+   ]}},
+
+  {id:'va', ico:'🥕', name:'维生素A', price:150, diff:'easy', goals:['eye','daily'],
+   verdict:'普通人几乎不需要单独吃！吃多会蓄积中毒，备孕/孕妇尤其严防。',
+   food:'半根胡萝卜、几口南瓜或偶尔吃点猪肝，β-胡萝卜素按需转化极安全。',
+   pitfall:'吃鱼肝油又吃复合维生素再吃维A，叠加超量伤肝；孕期高剂量维A有致畸风险。',
+   sci:'植物来源β-胡萝卜素在体内按需转化为维A，无蓄积中毒风险；动物来源视黄醇切忌超量。',
+   lab:{type:'switch', title:'安全红线自查', opts:[
+     {lbl:'胡萝卜/南瓜(β-胡萝卜素)', txt:'✅ 极安全！身体缺多少转多少，顶多吃太猛皮肤暂时微黄。'},
+     {lbl:'单独维A胶囊/鱼肝油', txt:'⚠️ 易蓄积！没确诊夜盲或干眼缺乏别单买，孕妇严禁盲补。'}
+   ]}},
+
+  {id:'zinc', ico:'🛡️', name:'锌', price:160, diff:'easy', goals:['daily','fitness'],
+   verdict:'别空腹吃（极易恶心反胃），别长期超量（会把体内的铜赶跑）。',
+   food:'每周吃1~2次生蚝/贝类、瘦牛肉、鸡蛋、南瓜籽就够。',
+   pitfall:'空腹吞50mg大剂量锌片胃里翻江倒海；长期每天吃超40mg导致缺铜性贫血。',
+   sci:'成人每日推荐约10~15mg，上限40mg；选甘氨酸锌/吡啶甲酸锌胃肠更温和。',
+   lab:{type:'switch', title:'怎么吃不反胃？', opts:[
+     {lbl:'空腹吃50mg', txt:'❌ 踩雷！极易恶心想吐，且长期超上限会耗竭体内的铜。'},
+     {lbl:'随正餐吃10~15mg', txt:'✅ 刚刚好！既护胃又满足日常所需，感冒初期可短期小幅用。'}
+   ]}},
+
+  {id:'ve', ico:'🌻', name:'维生素E', price:140, diff:'easy', goals:['beauty','daily'],
+   verdict:'中国人炒菜油和坚果吃得够多，绝大多数人根本不缺维E。',
+   food:'每天日常炒菜植物油 + 1小把葵花籽/杏仁，维E早就达标。',
+   pitfall:'把维E胶囊当“抗老神药”长期每天吃400IU以上（高剂量反而有增加出血风险提示）。',
+   sci:'膳食植物油富含生育酚，缺乏罕见；长期超量补充α-生育酚在大型队列中未见延寿获益。',
+   lab:{type:'flip', title:'点击翻牌：维E抗老神话', front:'商家大字：「天然维E软胶囊，每天一颗淡斑抗衰老！」', back:'真相：你每天炒菜用的油和一把瓜子里就全是维E。额外大剂量吃不仅省不了老，吃多还可能干扰凝血。'}},
+
+  {id:'vk2', ico:'🦴', name:'维生素K2', price:260, diff:'mid', goals:['joint','heart'],
+   verdict:'它是钙的“导航员”，只在大剂量补维D3或骨质疏松风险时配着看。',
+   food:'纳豆含量爆表，此外鸡蛋黄、奶酪、发酵食物和绿叶菜(K1)也能提供。',
+   pitfall:'吃华法林等抗凝药的人乱吃维K2会直接拮抗药效！普通人日常没必要单买一堆。',
+   sci:'K2（尤其MK-7型）参与激活骨钙素，引导钙沉积到骨骼；服用华法林者严禁自行补充。',
+   lab:{type:'switch', title:'我需要配K2吗？', opts:[
+     {lbl:'长期吃大剂量D3/护骨', txt:'🟡 可选D3+K2(MK-7)复配款，省事。'},
+     {lbl:'在吃华法林等抗凝药', txt:'🔴 绝对禁止自行吃！会直接影响抗凝药效。'}
+   ]}},
+
+  {id:'liver', ico:'🍃', name:'护肝片(水飞蓟)', price:380, diff:'easy', goals:['daily'],
+   verdict:'它不是熬夜喝酒的“免死金牌”，少喝一口酒比吃十瓶管用。',
+   food:'最强护肝平替：戒酒、减腰围（控脂肪肝）、不乱吃来路不明的草药偏方。',
+   pitfall:'以为吃两颗护肝片就能放心通宵喝酒；转氨酶高不看医生只靠保健品拖延。',
+   sci:'水飞蓟素在部分肝损伤辅助研究中显示一定抗氧化作用，但无法抵消酒精代谢毒性和肥胖脂肪肝。',
+   lab:{type:'flip', title:'点击翻牌：解酒护肝神话', front:'商家大字：「熬夜应酬来两粒，一键给肝脏大扫除！」', back:'真相：世上没有“喝酒免伤药”。吃护肝片还继续熬夜喝酒，就像边放火边拿滋水枪灭火。'}},
+
+  {id:'b12', ico:'⚡', name:'维生素B12', price:150, diff:'easy', goals:['energy','daily'],
+   verdict:'吃肉吃蛋的人几乎不缺；纯素食者、吃二甲双胍或老年人重点查。',
+   food:'瘦肉、鱼虾、鸡蛋、牛奶里满满都是，唯独纯植物性食物里几乎没有。',
+   pitfall:'正常吃肉的年轻人盲买高剂量B12当提神药；长期吃二甲双胍的长辈却忘了定期查B12。',
+   sci:'B12缺乏可致巨幼细胞贫血与周围神经麻木；选甲钴胺或氰钴胺均可，建议抽血确认。',
+   lab:{type:'switch', title:'你是B12易缺人群吗？', opts:[
+     {lbl:'纯素食/吃二甲双胍/长辈', txt:'✅ 建议体检抽血查B12，偏低则非常有必要补！'},
+     {lbl:'平时正常吃肉蛋奶', txt:'💰 大概率不缺，这笔钱直接省下来。'}
+   ]}},
+
+  {id:'folate', ico:'🤰', name:'叶酸(维B9)', price:120, diff:'easy', goals:['daily','heart'],
+   verdict:'备孕/孕早期女性绝对刚需，药店几块钱的就够；其他人多吃绿叶菜。',
+   food:'菠菜、油菜、芦笋、豆类里全是天然叶酸（“叶”字就来自绿叶菜）。',
+   pitfall:'普通人跟风买几百块的进口“活性叶酸”，其实多数人基础款0.4mg就够（除非基因检测明确代谢障碍）。',
+   sci:'备孕前3个月至孕早期每日0.4mg叶酸可显著降低胎儿神经管缺陷风险；H型高血压患者需遵医嘱。',
+   lab:{type:'pk', title:'基础叶酸 vs 昂贵进口款', opts:[
+     {lbl:'基础0.4mg叶酸（几块钱）', txt:'✅ 临床指南标准款，备孕期每天一片稳稳够用。'},
+     {lbl:'几百元活性叶酸', txt:'🟡 仅在明确MTHFR基因代谢障碍或医生建议时考虑，普通人没必要交溢价。'}
+   ]}},
+
+  {id:'selenium', ico:'🌰', name:'硒', price:200, diff:'easy', goals:['daily'],
+   verdict:'每天1~2颗巴西坚果就够，吃多了反而脱发中毒，别听“防癌神药”吹牛。',
+   food:'1~2颗巴西坚果、海鲜、鸡蛋、瘦肉都能补够。',
+   pitfall:'听信“高硒防癌”狂买大剂量硒片（硒的安全窗口很窄，超400微克/天有中毒风险）。',
+   sci:'成人日需约55~60微克，过量可引起指甲脆裂、脱发与蒜臭味呼气。',
+   lab:{type:'inspect', title:'硒的安全窗口有多窄？', opts:[
+     {lbl:'1颗巴西坚果(约70μg)', good:85, txt:'刚刚好满足一天所需，天然省事。'},
+     {lbl:'大剂量硒片(>400μg)', good:15, txt:'⚠️ 逼近中毒红线！千万别把微量元素当越多越好。'}
+   ]}},
+
+  {id:'bcaa', ico:'🥤', name:'BCAA支链氨基酸', price:260, diff:'easy', goals:['fitness'],
+   verdict:'健身房最经典智商税之一！你吃够肉或喝蛋白粉，里面早就全有了。',
+   food:'1勺乳清蛋白粉或100g鸡胸肉里，天然就含5~6g BCAA，还带其他必需氨基酸。',
+   pitfall:'花两百多买一桶香精味BCAA当健身水喝，以为能“防掉肌肉”。',
+   sci:'肌肉合成需要全部9种必需氨基酸，单独补3种BCAA在蛋白摄入充足人群中几乎无额外增肌收益。',
+   lab:{type:'pk', title:'BCAA vs 蛋白粉/鸡胸肉', opts:[
+     {lbl:'BCAA粉（仅3种氨基酸）', txt:'❌ 不完整！缺了另外6种必需氨基酸，盖房子光有砖没水泥，基本白花钱。'},
+     {lbl:'蛋白粉 / 正常吃肉', txt:'✅ 完胜！自带全套9种必需氨基酸，BCAA早就白送在里面了。'}
+   ]}},
+
+  {id:'electrolyte', ico:'💧', name:'电解质粉', price:220, diff:'easy', goals:['fitness','daily'],
+   verdict:'不出大汗不用喝！日常久坐喝电解质水等于花钱多吃盐和甜味剂。',
+   food:'高强度暴汗超1小时再补；平时1杯温水+1小撮盐+半个柠檬就能自制。',
+   pitfall:'把网红电解质饮料当白开水天天吨吨喝，不知不觉钠摄入超标。',
+   sci:'仅在长时间大量出汗（>60分钟）、高温作业或腹泻呕吐脱水时需额外补充电解质。',
+   lab:{type:'switch', title:'今天这杯该不该喝？', opts:[
+     {lbl:'空调房久坐/轻度散步', txt:'💰 喝白开水就行！日常饭菜里的钠已经够多。'},
+     {lbl:'暴汗跑步>1小时/拉肚子', txt:'✅ 该补！补充钠钾防抽筋和脱水。'}
+   ]}},
+
+  {id:'beta_alanine', ico:'🔥', name:'β-丙氨酸', price:200, diff:'mid', goals:['fitness'],
+   verdict:'只对1~4分钟极高强度冲刺有用，普通举铁和慢跑基本白花钱。',
+   food:'鸡胸肉、火鸡肉、牛肉里天然含肌肽，但想冲高剂量确实靠补剂。',
+   pitfall:'吃完脸上耳朵发麻发痒（无害的皮肤感觉异常），以为自己过敏或“药效爆棚”。',
+   sci:'通过提升肌肉肌肽缓冲乳酸，主要利好400~1500米跑、CrossFit等1~4分钟力竭项目，对短组力量训练增益有限。',
+   lab:{type:'switch', title:'看你的运动类型值不值买', opts:[
+     {lbl:'CrossFit/高强度间歇', txt:'🟡 有一定耐力缓冲帮助，需连续吃4周以上才起效。'},
+     {lbl:'常规健身房撸铁/慢跑', txt:'💰 省下来买鸡胸肉和一水肌酸更实在！'}
+   ]}},
+
+  {id:'astaxanthin', ico:'🦐', name:'虾青素', price:420, diff:'easy', goals:['beauty','eye'],
+   verdict:'“抗氧化力是维C的6000倍”只是试管数据，吃进肚子没那么神。',
+   food:'吃三文鱼、南极磷虾、红虾，搭配多彩蔬果获取综合抗氧化物。',
+   pitfall:'被“6000倍”实验室噱头吓住花高价买软胶囊，却不防晒不控糖。',
+   sci:'试管抗氧化测试（ORAC等）不能直接等同于人体抗衰老效果，目前人体大样本硬证据仍有限。',
+   lab:{type:'flip', title:'点击翻牌：6000倍抗氧化真相', front:'商家大字：「地表最强抗氧化，能力是维C的6000倍！」', back:'真相：“6000倍”是在玻璃试管里测单线态氧清除，人体不是试管！想要皮肤抗氧，防晒+多吃多彩蔬果靠谱得多。'}},
+
+  {id:'curcumin', ico:'🟡', name:'姜黄素', price:360, diff:'mid', goals:['joint','heart'],
+   verdict:'单吃姜黄粉几乎不吸收！想靠它抗炎得看“加黑胡椒素/脂质体”。',
+   food:'做咖喱饭时放姜黄粉 + 现磨黑胡椒 + 油脂同炒，就是天然高吸收组合。',
+   pitfall:'买便宜的纯姜黄粉胶囊干吞，99%穿肠而过；胆结石或吃抗凝药者慎用。',
+   sci:'姜黄素口服生物利用度极低，配合胡椒碱（Piperine）或磷脂复合物可显著提高吸收；部分研究对骨关节炎轻度疼痛有辅助缓解。',
+   lab:{type:'inspect', title:'吸收率照妖镜：单吃 vs 配黑胡椒', opts:[
+     {lbl:'纯姜黄粉干吞', good:8, txt:'几乎不溶于水，绝大部分直接排出体外，纯属吃个寂寞。'},
+     {lbl:'姜黄素 + 黑胡椒素/脂质体', good:75, txt:'吸收率大幅提升！关节微痛可短期试，但胆结石/吃抗凝药者避开。'}
+   ]}},
+
+  {id:'grape', ico:'🍇', name:'葡萄籽(OPC)', price:340, diff:'easy', goals:['beauty'],
+   verdict:'既不能吃成冷白皮，也不能替代防晒霜，多吃蓝莓草莓就够。',
+   food:'蓝莓、紫葡萄（连皮）、黑枸杞、绿茶里全是原花青素和多酚。',
+   pitfall:'花大几百买葡萄籽胶囊求“全身美白”，结果夏天出门连伞都不打。',
+   sci:'原花青素具一定抗氧化活性，但人体口服直接美白的临床证据薄弱，远不如紫外线防护。',
+   lab:{type:'flip', title:'点击翻牌：口服美白真相', front:'商家大字：「每天两粒葡萄籽，28天白成反光板！」', back:'真相：肤色主要由基因和紫外线决定。吃葡萄籽不如打伞涂防晒，省下的钱买两箱蓝莓吃还更开心。'}},
+
+  {id:'glucosamine', ico:'🦵', name:'氨糖软骨素', price:520, diff:'mid', goals:['joint'],
+   verdict:'不是关节再生神药！对部分膝盖退变疼痛有轻微缓解，减重练腿更核心。',
+   food:'靠饮食很难补足研究剂量；但减重1公斤，膝盖承受的压力能少3~4公斤。',
+   pitfall:'对海鲜/贝类过敏却买了普通贝壳提取氨糖；吃了3个月没感还硬买好几年；服用华法林者慎用（可能增加出血风险）。',
+   sci:'多项权威指南对氨糖的推荐强度不一（争议较大），若试吃2~3个月无任何体感改善建议直接停买省钱。',
+   lab:{type:'switch', title:'给爸妈买前先看这3条', opts:[
+     {lbl:'膝盖轻度退变酸痛', txt:'🟡 可试吃2~3个月观察，有效再续，没感果断停！同时务必配合练大腿肌力。'},
+     {lbl:'严重关节肿痛/变形', txt:'🔴 别指望保健品！直接挂骨科/运动医学科规范治疗。'},
+     {lbl:'海鲜过敏/吃抗凝药', txt:'⚠️ 留意来源（避开贝壳提取），吃华法林等抗凝药者请先咨询医生。'}
+   ]}},
+
+  {id:'fiber', ico:'🌾', name:'膳食纤维粉', price:240, diff:'easy', goals:['gut','daily'],
+   verdict:'外卖党菜吃不够的救急帮手，但吃粉必须狂喝水，不然反而更便秘！',
+   food:'每天吃够1斤蔬菜 + 1把杂豆/燕麦/红薯，天然纤维比冲粉香多了。',
+   pitfall:'干吞洋车前子壳粉不喝足水，直接把肠道堵得更死。',
+   sci:'成人日需膳食纤维25~30g；洋车前子壳（可溶性）对软化大便和辅助控胆固醇证据较充分，须配足量水。',
+   lab:{type:'switch', title:'喝膳食纤维粉的保命铁律', opts:[
+     {lbl:'冲粉 + 大杯温水(≥300ml)', txt:'✅ 吸水膨胀变柔软，顺滑通便、稳血糖、增加饱腹感。'},
+     {lbl:'喝太少水/干吞', txt:'❌ 反向堵车！纤维在肚子里吸水结块，便秘会更严重。'}
+   ]}}
+];
+
+// State
+const STORE_KEY = 'supp_lab_v2';
+const state = {
+  goal: null,
+  query: '',
+  showAll: false,
+  habits: new Set(),
+  savedIds: new Set(),
+  excludedIds: new Set(),
+  activeSupp: null,
+  labIdx: 0,
+  flipped: false,
+  builderSet: new Set()
+};
+
+const $ = id => document.getElementById(id);
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return;
+    const d = JSON.parse(raw);
+    if(Array.isArray(d.habits)) state.habits = new Set(d.habits);
+    if(Array.isArray(d.savedIds)) state.savedIds = new Set(d.savedIds);
+    if(Array.isArray(d.excludedIds)) state.excludedIds = new Set(d.excludedIds);
+  }catch(e){}
+}
+function persistState(){
+  try{
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      habits:[...state.habits],
+      savedIds:[...state.savedIds],
+      excludedIds:[...state.excludedIds]
+    }));
+  }catch(e){}
+}
+
+// 返回 Map<suppId, habitObj>，精准记录每个补剂被哪个习惯覆盖
+function getCoveredMap(){
+  const map = new Map();
+  HABITS.forEach(h => {
+    if(state.habits.has(h.id)){
+      h.covers.forEach(id => {
+        if(!state.excludedIds.has(id) && !map.has(id)) map.set(id, h);
+      });
+    }
+  });
+  return map;
+}
+function getAllSavedIds(){
+  const covered = getCoveredMap();
+  const set = new Set([...covered.keys(), ...state.savedIds]);
+  return set;
+}
+function calcMoney(idSet){
+  let total = 0;
+  SUPPS.forEach(s => { if(idSet.has(s.id)) total += s.price; });
+  return total;
+}
+
+function showToast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._t);
+  window._t = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+function openModal(maskId){
+  $(maskId).classList.add('open');
+  document.body.classList.add('modal-open');
+}
+function closeAllModals(){
+  document.querySelectorAll('.modal-mask').forEach(m => m.classList.remove('open'));
+  document.body.classList.remove('modal-open');
+}
+
+// Render Goals
+function renderGoals(){
+  $('goalGrid').innerHTML = GOALS.map(g => `
+    <button class="goal-btn ${state.goal===g.id?'active':''}" data-action="pick-goal" data-id="${g.id}">
+      <span class="goal-ico">${g.ico}</span>
+      <span class="goal-lbl">${g.lbl}</span>
+    </button>
+  `).join('');
+  $('goalResetWrap').innerHTML = (state.goal || state.query || state.showAll)
+    ? `<button class="text-link" style="padding:0;font-size:12px;" data-action="reset-view">收起列表</button>` : '';
+}
+
+// Render Cards
+function renderResults(){
+  const area = $('resultArea');
+  const tipEl = $('goalTip');
+  const q = state.query.trim().toLowerCase();
+  const covered = getCoveredMap();
+
+  if(!state.goal && !q && !state.showAll){
+    area.classList.remove('show');
+    $('toggleAllBtn').textContent = `展开全部 ${SUPPS.length} 款补剂图鉴 ↓`;
+    return;
+  }
+
+  let list = SUPPS;
+  if(q){
+    list = SUPPS.filter(s => (s.name + s.verdict + s.food + s.pitfall).toLowerCase().includes(q));
+    tipEl.style.display = 'none';
+  } else if(state.goal){
+    const g = GOALS.find(x => x.id === state.goal);
+    list = SUPPS.filter(s => s.goals.includes(state.goal));
+    tipEl.textContent = `${g.ico} ${g.lbl}避坑提示：${g.tip}`;
+    tipEl.style.display = 'block';
+  } else {
+    tipEl.style.display = 'none';
+  }
+
+  $('cardList').innerHTML = list.length ? list.map(s => {
+    const covHabit = covered.get(s.id);
+    return `
+      <div class="s-card" data-action="open-supp" data-id="${s.id}">
+        ${covHabit ? `<div class="stamp">${covHabit.stamp}</div>` : ''}
+        <div class="s-top">
+          <div class="s-name"><span>${s.ico}</span>${s.name}</div>
+          <span class="dot ${s.diff}" title="饮食平替难度"></span>
+        </div>
+        <p class="s-verdict">${s.verdict}</p>
+        <div class="s-foot">
+          <span>点击玩防坑实测</span>
+          <span>→</span>
+        </div>
+      </div>`;
+  }).join('') : `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--muted);font-size:14px;">没搜到这款补剂，试试搜「鱼油」「镁」「褪黑素」「K2」或直接点上方目标。</div>`;
+
+  area.classList.add('show');
+  $('toggleAllBtn').textContent = state.showAll ? '收起全部图鉴 ↑' : `展开全部 ${SUPPS.length} 款补剂图鉴 ↓`;
+}
+
+function updateTopSave(){
+  const ids = getAllSavedIds();
+  const amt = calcMoney(ids);
+  $('topSave').textContent = `¥${amt.toLocaleString()}`;
+  $('habitSub').textContent = ids.size
+    ? `已帮你拦住 ${ids.size} 款补剂，模拟年省 ¥${amt.toLocaleString()}`
+    : '勾出日常习惯，看看今年能省下多少冤枉钱';
+}
+
+// Render Detail Modal
+function openSupp(id){
+  const s = SUPPS.find(x => x.id === id);
+  if(!s) return;
+  state.activeSupp = s;
+  state.labIdx = 0;
+  state.flipped = false;
+  state.builderSet = new Set();
+  renderDetailModal();
+  openModal('detailMask');
+}
+
+function renderLabHTML(s){
+  const l = s.lab;
+  if(l.type === 'inspect'){
+    const cur = l.opts[state.labIdx] || l.opts[0];
+    const bad = 100 - cur.good;
+    return `
+      <div class="lab-box">
+        <div class="lab-head">🔬 ${l.title}</div>
+        <div class="seg-row">
+          ${l.opts.map((o,i)=>`<button class="seg-btn ${i===state.labIdx?'active':''}" data-action="lab-seg" data-idx="${i}">${o.lbl}</button>`).join('')}
+        </div>
+        <div class="bar-track">
+          <div class="bar-good" style="width:${cur.good}%">有效 ${cur.good}%</div>
+          ${bad>0?`<div class="bar-bad" style="width:${bad}%">${bad>=20?'浪费/杂项':''}</div>`:''}
+        </div>
+        <div class="lab-out">${cur.txt}</div>
+      </div>`;
+  }
+  if(l.type === 'pk' || l.type === 'switch'){
+    const cur = l.opts[state.labIdx] || l.opts[0];
+    return `
+      <div class="lab-box">
+        <div class="lab-head">${l.type==='pk'?'🥊':'🎯'} ${l.title}</div>
+        <div class="seg-row">
+          ${l.opts.map((o,i)=>`<button class="seg-btn ${i===state.labIdx?'active':''}" data-action="lab-seg" data-idx="${i}">${o.lbl}</button>`).join('')}
+        </div>
+        <div class="lab-out">${cur.txt}</div>
+      </div>`;
+  }
+  if(l.type === 'flip'){
+    return `
+      <div class="lab-box">
+        <div class="lab-head">🃏 ${l.title}</div>
+        <div class="flip-card ${state.flipped?'flipped':''}" data-action="lab-flip">
+          <div style="font-size:14px;font-weight:800;line-height:1.5;">${state.flipped ? l.back : l.front}</div>
+          <div class="flip-hint">${state.flipped ? '👆 再点一下翻回商家广告' : '👆 点我翻牌看人体实证真相'}</div>
+        </div>
+      </div>`;
+  }
+  if(l.type === 'builder'){
+    if(l.mode === 'stack'){
+      const picked = [...state.builderSet].map(i => l.items[i]);
+      const msg = picked.length
+        ? picked.map(p => `• ${p.msg}`).join('<br>')
+        : '点选你同时在吃的其他补剂，查查有没有重复花钱或叠加超标。';
+      return `
+        <div class="lab-box">
+          <div class="lab-head">🧱 ${l.title}</div>
+          <div class="check-grid">
+            ${l.items.map((it,i)=>`<button class="chk-btn ${it.warn?'warn':''} ${state.builderSet.has(i)?'on':''}" data-action="lab-build" data-idx="${i}">${it.lbl}</button>`).join('')}
+          </div>
+          <div class="lab-out">${msg}</div>
+        </div>`;
+    } else {
+      let sum = 0, hasWarn = false;
+      state.builderSet.forEach(i => { sum += l.items[i].val; if(l.items[i].warn) hasWarn = true; });
+      const pct = Math.min(100, Math.round(sum / l.target * 100));
+      return `
+        <div class="lab-box">
+          <div class="lab-head">🍽️ ${l.title}</div>
+          <div class="check-grid">
+            ${l.items.map((it,i)=>`<button class="chk-btn ${it.warn?'warn':''} ${state.builderSet.has(i)?'on':''}" data-action="lab-build" data-idx="${i}">${it.lbl} (+${it.val})</button>`).join('')}
+          </div>
+          <div class="bar-track"><div class="bar-good" style="width:${Math.max(pct,12)}%">${sum}/${l.target}${l.unit}</div></div>
+          <div class="lab-out">${hasWarn ? '⚠️ ' + l.note : (sum>=l.target ? '✅ 恭喜！靠今天这顿饭就够了，钙片钱直接省下！' : `还差 ${l.target-sum}${l.unit}，再添点奶制品或绿叶菜就达标了。`)}</div>
+        </div>`;
+    }
+  }
+  return '';
+}
+
+function renderDetailModal(){
+  const s = state.activeSupp;
+  const diffMap = {easy:'🟢 吃饭/作息较易平替', mid:'🟡 看个人饮食与场景', hard:'🔴 靠吃饭极难凑够'};
+  const covHabit = getCoveredMap().get(s.id);
+  const isSaved = getAllSavedIds().has(s.id);
+  $('detailModal').innerHTML = `
+    <div class="m-head">
+      <h2 class="m-title"><span>${s.ico}</span>${s.name}</h2>
+      <button class="m-close" data-action="close-all">✕</button>
+    </div>
+    <div class="tag-row">
+      <span class="tag-pill ${s.diff}">${diffMap[s.diff]}</span>
+      ${covHabit ? `<span class="tag-pill habit">✓ 已由「${covHabit.txt}」覆盖</span>` : ''}
+    </div>
+    <div class="verdict-box">${s.verdict}</div>
+    ${renderLabHTML(s)}
+    <div class="info-block">
+      <h4>🍽️ 不买补剂，日常怎么平替？</h4>
+      <p>${s.food}</p>
+    </div>
+    <div class="pitfall">⚠️ 常见踩坑与安全提醒：${s.pitfall}</div>
+    <details class="sci">
+      <summary>❓ 查看简明科学依据与边界</summary>
+      <p>${s.sci}（仅作消费参考，已确诊缺乏、慢病或遵医嘱请继续服。）</p>
+    </details>
+    <button class="primary-btn ${isSaved?'saved':''}" data-action="toggle-save" data-id="${s.id}">
+      ${isSaved ? `✅ 已在省钱清单（约省 ¥${s.price}/年）· 点击移出` : `🛡️ 决定先不买了，记入省钱清单（约 ¥${s.price}/年）`}
+    </button>
+  `;
+}
+
+// Habit Modal
+function renderHabitModal(){
+  $('habitGrid').innerHTML = HABITS.map(h => `
+    <button class="h-btn ${state.habits.has(h.id)?'on':''}" data-action="toggle-habit" data-id="${h.id}">
+      <span class="h-ico">${h.ico}</span>
+      <span class="h-txt">${h.txt}</span>
+      <span class="h-sub">${h.sub}</span>
+    </button>
+  `).join('');
+  const ids = getAllSavedIds();
+  const amt = calcMoney(ids);
+  $('habitSaveNum').textContent = `¥${amt.toLocaleString()}`;
+  $('habitSaveNote').textContent = amt > 0
+    ? `已为你拦住 ${ids.size} 款补剂，够吃 ${Math.max(1, Math.round(amt/180))} 顿好火锅！`
+    : '点选上方习惯立即测算';
+}
+
+// Poster Modal & Canvas Drawing
+function renderPosterModal(){
+  const saved = getAllSavedIds();
+  $('posterPicks').innerHTML = SUPPS.map(s => `
+    <button class="pick-pill ${saved.has(s.id)?'on':''}" data-action="poster-pick" data-id="${s.id}">
+      ${s.ico} ${s.name}
+    </button>
+  `).join('');
+  drawPoster();
+}
+
+function shortPosterName(name){
+  const clean = name.replace(/\(.*?\)/g, '');
+  return clean.length > 6 ? clean.slice(0, 6) : clean;
+}
+
+function drawPoster(){
+  const canvas = $('posterCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = 750, H = 1060;
+  const savedList = SUPPS.filter(s => getAllSavedIds().has(s.id));
+  const total = savedList.reduce((a,b) => a + b.price, 0);
+
+  // Background
+  ctx.fillStyle = '#FAF9F6';
+  ctx.fillRect(0, 0, W, H);
+
+  // Top dark card
+  ctx.fillStyle = '#111827';
+  roundRect(ctx, 40, 44, W-80, 390, 32);
+  ctx.fill();
+
+  ctx.fillStyle = '#9CA3AF';
+  ctx.font = 'bold 24px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('💊 补剂研究所 · 买前照一照', W/2, 108);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '900 48px -apple-system, sans-serif';
+  ctx.fillText('我的钱包保卫战', W/2, 180);
+
+  ctx.fillStyle = '#D1D5DB';
+  ctx.font = '24px -apple-system, sans-serif';
+  ctx.fillText('模拟避免的年度补剂开支', W/2, 232);
+
+  ctx.fillStyle = '#4ADE80';
+  ctx.font = '900 88px -apple-system, sans-serif';
+  ctx.fillText(`¥ ${total.toLocaleString()}`, W/2, 336);
+
+  const funLine = total >= 2500 ? '省下的钱，够出去短途旅游一趟了！'
+    : total >= 1000 ? `省下的钱，够吃 ${Math.round(total/200)} 顿硬核大餐！`
+    : total > 0 ? '理性消费，每一分钱都不给营销买单！'
+    : '先勾选你打算省下的补剂，看看能守住多少钱';
+  ctx.fillStyle = '#E5E7EB';
+  ctx.font = 'bold 24px -apple-system, sans-serif';
+  ctx.fillText(funLine, W/2, 396);
+
+  // Middle white card
+  ctx.fillStyle = '#FFFFFF';
+  roundRect(ctx, 40, 466, W-80, 470, 28);
+  ctx.fill();
+  ctx.strokeStyle = '#EAECEF';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.fillStyle = '#111827';
+  ctx.font = 'bold 28px -apple-system, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(`✅ 本次成功拦住 (${savedList.length} 款)：`, 78, 526);
+
+  const showList = savedList.slice(0, 9);
+  if(showList.length === 0){
+    ctx.fillStyle = '#9CA3AF';
+    ctx.font = '24px -apple-system, sans-serif';
+    ctx.fillText('还没选中补剂，可在上方点选生成专属账单', 78, 600);
+  } else {
+    showList.forEach((s, idx) => {
+      const col = idx % 3, row = Math.floor(idx / 3);
+      const bx = 78 + col * 204, by = 560 + row * 112;
+      ctx.fillStyle = '#ECFDF5';
+      roundRect(ctx, bx, by, 188, 92, 18);
+      ctx.fill();
+      ctx.fillStyle = '#111827';
+      ctx.font = 'bold 22px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${s.ico} ${shortPosterName(s.name)}`, bx + 94, by + 44);
+      ctx.fillStyle = '#16A34A';
+      ctx.font = 'bold 20px -apple-system, sans-serif';
+      ctx.fillText(`省 ¥${s.price}/年`, bx + 94, by + 76);
+    });
+    if(savedList.length > 9){
+      ctx.fillStyle = '#68707A';
+      ctx.font = '22px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`… 以及另外 ${savedList.length - 9} 款已省下`, W/2, 912);
+    }
+  }
+
+  // Footer
+  ctx.fillStyle = '#68707A';
+  ctx.font = 'bold 24px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('好好吃饭，理性补充，买前照一照', W/2, 986);
+  ctx.fillStyle = '#9CA3AF';
+  ctx.font = '18px -apple-system, sans-serif';
+  ctx.fillText('仅作消费决策参考 · 已确诊缺乏或遵医嘱请继续服', W/2, 1022);
+
+  $('posterImg').src = canvas.toDataURL('image/png');
+}
+
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.arcTo(x+w, y, x+w, y+h, r);
+  ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r);
+  ctx.arcTo(x, y, x+w, y, r);
+  ctx.closePath();
+}
+
+// Event Delegation
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-action]');
+  if(!el) return;
+  const act = el.dataset.action;
+
+  if(act === 'close-mask' && e.target !== el) return;
+  if(act === 'close-mask' || act === 'close-all'){
+    closeAllModals();
+    return;
+  }
+  if(act === 'pick-goal'){
+    const id = el.dataset.id;
+    state.goal = state.goal === id ? null : id;
+    state.query = '';
+    state.showAll = false;
+    $('searchInput').value = '';
+    $('clearSearch').classList.remove('show');
+    renderGoals(); renderResults();
+  }
+  if(act === 'reset-view'){
+    state.goal = null; state.query = ''; state.showAll = false;
+    $('searchInput').value = ''; $('clearSearch').classList.remove('show');
+    renderGoals(); renderResults();
+  }
+  if(act === 'clear-search'){
+    state.query = ''; $('searchInput').value = ''; $('clearSearch').classList.remove('show');
+    renderGoals(); renderResults();
+  }
+  if(act === 'toggle-all'){
+    state.showAll = !state.showAll;
+    if(state.showAll){ state.goal = null; state.query = ''; $('searchInput').value = ''; }
+    renderGoals(); renderResults();
+  }
+  if(act === 'quick-open' || act === 'open-supp'){
+    openSupp(el.dataset.id);
+  }
+  if(act === 'lab-seg'){
+    state.labIdx = Number(el.dataset.idx);
+    renderDetailModal();
+  }
+  if(act === 'lab-flip'){
+    state.flipped = !state.flipped;
+    renderDetailModal();
+  }
+  if(act === 'lab-build'){
+    const i = Number(el.dataset.idx);
+    state.builderSet.has(i) ? state.builderSet.delete(i) : state.builderSet.add(i);
+    renderDetailModal();
+  }
+  if(act === 'toggle-save'){
+    const id = el.dataset.id;
+    const isCurrentlySaved = getAllSavedIds().has(id);
+    if(isCurrentlySaved){
+      state.savedIds.delete(id);
+      if(getCoveredMap().has(id)) state.excludedIds.add(id);
+      showToast('已移出省钱清单');
+    } else {
+      state.excludedIds.delete(id);
+      state.savedIds.add(id);
+      showToast('已记入我的钱包保卫战！');
+    }
+    persistState(); updateTopSave(); renderDetailModal(); renderResults();
+  }
+  if(act === 'open-habit'){
+    renderHabitModal();
+    openModal('habitMask');
+  }
+  if(act === 'toggle-habit'){
+    const id = el.dataset.id;
+    const habit = HABITS.find(h => h.id === id);
+    if(state.habits.has(id)){
+      state.habits.delete(id);
+    } else {
+      state.habits.add(id);
+      if(habit) habit.covers.forEach(cid => state.excludedIds.delete(cid));
+    }
+    persistState(); updateTopSave(); renderHabitModal(); renderResults();
+  }
+  if(act === 'go-poster-from-habit'){
+    $('habitMask').classList.remove('open');
+    renderPosterModal();
+    openModal('posterMask');
+  }
+  if(act === 'open-poster'){
+    renderPosterModal();
+    openModal('posterMask');
+  }
+  if(act === 'poster-pick'){
+    const id = el.dataset.id;
+    if(getAllSavedIds().has(id)){
+      state.savedIds.delete(id);
+      if(getCoveredMap().has(id)) state.excludedIds.add(id);
+    } else {
+      state.excludedIds.delete(id);
+      state.savedIds.add(id);
+    }
+    persistState(); updateTopSave(); renderPosterModal(); renderResults();
+  }
+  if(act === 'download-poster'){
+    const a = document.createElement('a');
+    a.download = '我的钱包保卫战.png';
+    a.href = $('posterImg').src;
+    a.click();
+    showToast('已尝试下载，微信内请长按图片保存');
+  }
+  if(act === 'copy-text'){
+    const list = SUPPS.filter(s => getAllSavedIds().has(s.id));
+    const total = calcMoney(getAllSavedIds());
+    const text = `🛡️ 我刚测了「补剂研究所 · 买前照一照」\n模拟省下年度补剂开支：¥${total.toLocaleString()}\n成功避坑：${list.map(s=>s.name).join('、') || '暂无'}\n好好吃饭，理性补充（仅作消费参考，遵医嘱勿擅停）`;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(()=>showToast('已复制，直接粘贴发微信群！')).catch(()=>fallbackCopy(text));
+    } else fallbackCopy(text);
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') closeAllModals();
+});
+
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); showToast('已复制，直接粘贴发微信群！'); }
+  catch(e){ prompt('请长按或按 Ctrl+C 复制：', text); }
+  document.body.removeChild(ta);
+}
+
+$('searchInput').addEventListener('input', e => {
+  state.query = e.target.value;
+  state.goal = null; state.showAll = false;
+  $('clearSearch').classList.toggle('show', !!state.query);
+  renderGoals(); renderResults();
+});
+
+// Init
+loadState();
+$('heroCount').textContent = SUPPS.length;
+renderGoals();
+updateTopSave();
+</script>
+</body>
+</html>
